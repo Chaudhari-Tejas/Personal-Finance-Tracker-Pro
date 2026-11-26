@@ -58,13 +58,11 @@ A personal finance dashboard built with React. Record income and expenses, set a
 ```bash
 git clone https://github.com/Chaudhari-Tejas/Personal-Finance-Tracker-Pro.git
 cd Personal-Finance-Tracker-Pro
-npm install --legacy-peer-deps
+npm install
 npm run dev
 ```
 
 Then open the URL that Vite prints (usually `http://localhost:5173`).
-
-> `--legacy-peer-deps` is needed because of a peer-dependency conflict between `apexcharts` and `react-apexcharts` in `package.json`.
 
 ### Build for production
 
