@@ -1,231 +1,113 @@
-# 💰 Personal Finance Tracker
+# Finance Tracker Pro
 
-A professional, full-featured React application for comprehensive personal finance management with advanced analytics, budgeting, and data visualization capabilities.
+A personal finance dashboard built with React. Record income and expenses, set a budget and a savings goal, and see where your money goes through charts and summary cards. Everything runs in the browser and is saved to `localStorage`, so there is no backend and no sign-up.
 
-## 🚀 Live Demo
+> Screenshots: _coming soon_
 
-[Add your deployed link here]
+## Features
 
-## ✨ Key Features
+**Transactions**
+- Add, edit, and delete income and expense transactions with amount, category, date, and an optional note
+- Built-in categories: 6 for income (Salary, Freelance, Investment, ...) and 9 for expenses (Food & Dining, Transport, Bills & Utilities, ...)
+- Form validation (amount must be greater than 0, category and date required, note up to 200 characters)
+- Search by category, description, or amount
+- Filter by type (All / Income / Expense) and by date range
+- Transactions are listed newest first
 
-### Core Functionality
-- **Transaction Management**: Full CRUD operations for income and expense tracking
-- **Real-time Statistics**: Live calculation of balance, total income, and expenses
-- **Category Management**: Organized categorization for better financial insights
-- **Data Persistence**: LocalStorage integration for offline-first experience
+**Dashboard**
+- Summary cards for total balance, total income, and total expenses, with this month's figures
+- Savings goal card with a progress bar (editable goal, default ₹50,000)
+- Budget card showing spent, remaining, and percentage used; the bar turns yellow at 80% and red when you go over
+- Quick stats for this month: income, expenses, balance, and average expense
+- Rule-based financial insights, such as high spending rate, good savings rate, near or over budget, top spending category, and negative balance
+- Expense breakdown by category with percentages
 
-### Advanced Features
-- **Budget Tracking**: Set monthly budgets with visual progress indicators and alerts
-- **Search & Filter**: Powerful search functionality and date range filtering
-- **Data Import/Export**: CSV import and export for data portability
-- **Dark Mode**: Complete dark theme support with system preference detection
-- **Interactive Charts**: 
-  - Expense breakdown (Donut chart)
-  - Income breakdown (Donut chart)
-  - Transaction trends over time (Area chart)
-  - Monthly comparison (Bar chart)
-- **Toast Notifications**: User-friendly feedback for all actions
-- **Responsive Design**: Fully responsive layout for all device sizes
+**Charts** (Recharts)
+- 6-month trend line chart of income, expenses, and savings
+- Pie chart of expenses by category
+- Bar chart comparing monthly income and expenses for the last 6 months
 
-### Technical Highlights
-- **Component-Based Architecture**: Modular, reusable components
-- **Custom Hooks**: Reusable state management logic
-- **Error Handling**: Comprehensive validation and error management
-- **Performance Optimized**: Memoization and efficient rendering
-- **Accessibility**: ARIA labels and keyboard navigation support
+**Data and UI**
+- Import transactions from CSV
+- Export transactions to CSV or JSON
+- Light and dark mode toggle; your choice is remembered
+- Toast notifications for actions and errors
+- Responsive layout for mobile, tablet, and desktop
 
-## 🛠️ Tech Stack
+## Tech stack
 
-- **Frontend Framework**: React 18
-- **Build Tool**: Vite
-- **Styling**: Tailwind CSS with Dark Mode
-- **Charts**: ApexCharts
-- **Icons**: Lucide React
-- **Notifications**: React Hot Toast
-- **Date Utilities**: date-fns
-- **State Management**: React Hooks (Context API)
-- **Data Persistence**: LocalStorage
+| Area | Tools |
+|------|-------|
+| UI | React 18 |
+| Build tool | Vite 5 |
+| Styling | Tailwind CSS 3 (class-based dark mode) |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Notifications | React Hot Toast |
+| Storage | Browser `localStorage` |
 
-## 📦 Installation
+## Getting started
 
 ### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
 
-### Setup
+- Node.js 18 or newer (tested with Node.js 24)
+- npm
 
-1. **Clone the repository**
+### Install and run
+
 ```bash
-git clone [your-repo-url]
-cd personal-finance-tracker
-```
-
-2. **Install dependencies**
-```bash
-npm install
-```
-
-3. **Start development server**
-```bash
+git clone https://github.com/Chaudhari-Tejas/Personal-Finance-Tracker-Pro.git
+cd Personal-Finance-Tracker-Pro
+npm install --legacy-peer-deps
 npm run dev
 ```
 
-4. **Open your browser**
-Navigate to `http://localhost:5173`
+Then open the URL that Vite prints (usually `http://localhost:5173`).
 
-### Build for Production
+> `--legacy-peer-deps` is needed because of a peer-dependency conflict between `apexcharts` and `react-apexcharts` in `package.json`.
+
+### Build for production
 
 ```bash
-npm run build
+npm run build     # outputs to dist/
+npm run preview   # serves the production build locally
 ```
 
-The production build will be in the `dist` folder.
+## CSV import format
 
-## 📁 Project Structure
+The first row must be a header. Column names are not case-sensitive.
+
+```csv
+Date,Type,Category,Amount,Description
+2025-11-01,income,Salary,50000,November salary
+2025-11-03,expense,Food & Dining,450,Lunch
+```
+
+- `Type` must be `income` or `expense`
+- `Amount` must be greater than 0
+- Rows with missing fields are skipped
+- Values must not contain commas, because the parser splits on every comma
+
+The file produced by **Export CSV** uses this same format, so you can import it back.
+
+## Project structure
 
 ```
 src/
-├── components/          # React components
-│   ├── charts/         # Chart visualization components
-│   │   ├── ExpenseChart.jsx
-│   │   ├── IncomeChart.jsx
-│   │   ├── TransactionTrendChart.jsx
-│   │   └── MonthlyComparisonChart.jsx
-│   ├── BudgetCard.jsx
-│   ├── BudgetSettings.jsx
-│   ├── CategoryBreakdown.jsx
-│   ├── DateRangeFilter.jsx
-│   ├── Header.jsx
-│   ├── SearchBar.jsx
-│   ├── StatsCard.jsx
-│   ├── StatsGrid.jsx
-│   ├── ThemeToggle.jsx
-│   ├── TransactionForm.jsx
-│   ├── TransactionItem.jsx
-│   └── TransactionList.jsx
-├── context/            # React Context providers
-│   └── ThemeContext.jsx
-├── constants/          # Application constants
-│   └── categories.js
-├── hooks/              # Custom React hooks
-│   ├── useBudget.js
-│   ├── useTransactionForm.js
-│   └── useTransactions.js
-├── utils/              # Utility functions
-│   ├── calculations.js
-│   ├── export.js
-│   ├── import.js
-│   ├── storage.js
-│   └── validation.js
-├── App.jsx             # Main application component
-├── main.jsx            # Application entry point
-└── index.css           # Global styles
+├── components/        UI components (cards, form, list, filters)
+│   └── charts/        Recharts chart components
+├── constants/         Categories and filter options
+├── context/           Theme (light/dark) context
+├── hooks/             useTransactions, useTransactionForm, useBudget, useSavingsGoal
+├── utils/             Calculations, CSV import/export, localStorage, validation
+├── App.jsx            Page layout and state wiring
+└── main.jsx           Entry point
 ```
 
-## 🎯 Usage Guide
+## Data and privacy
 
-### Adding Transactions
-1. Select transaction type (Income/Expense)
-2. Enter amount, category, date, and optional description
-3. Click "Add Transaction"
+All data stays in your browser's `localStorage`. Nothing is sent to a server. Clearing your browser data will delete your transactions, so use **Export** to keep a backup.
 
-### Setting Budget
-1. Click "Set Budget" button
-2. Enter your monthly budget amount
-3. Monitor progress in the budget card
+## Author
 
-### Filtering & Search
-- Use the search bar to find transactions by category, description, or amount
-- Select date range to filter by specific periods
-- Use type filters (All/Income/Expense) for quick filtering
-
-### Data Management
-- **Export**: Click "Export CSV" to download all transactions
-- **Import**: Click "Import CSV" to bulk import transactions from CSV files
-
-### Dark Mode
-- Click the theme toggle in the header to switch between light and dark modes
-- Preference is saved automatically
-
-## 🔧 Key Components
-
-### Custom Hooks
-- **useTransactions**: Manages transaction state and CRUD operations
-- **useTransactionForm**: Handles form state and edit mode
-- **useBudget**: Manages budget state and persistence
-
-### Utility Functions
-- **calculations.js**: Financial calculations (totals, balances, filtering, search)
-- **export.js**: CSV export functionality
-- **import.js**: CSV import and parsing
-- **storage.js**: LocalStorage operations
-- **validation.js**: Form and data validation
-
-## 🎨 Design Features
-
-- Modern gradient backgrounds with dark mode support
-- Smooth transitions and hover effects
-- Responsive grid layouts
-- Beautiful chart visualizations
-- Intuitive user interface
-- Professional color scheme
-- Accessible design patterns
-
-## 📊 Features Breakdown
-
-### Budget Management
-- Set and track monthly budgets
-- Visual progress indicators
-- Budget alerts (over budget, near limit)
-- Remaining budget calculation
-
-### Analytics & Insights
-- Real-time financial statistics
-- Category-wise expense breakdown
-- Income vs Expense trends
-- Monthly comparison charts
-- Interactive data visualizations
-
-### Data Management
-- CSV import/export
-- LocalStorage persistence
-- Data validation
-- Error handling
-
-## 🚀 Performance Optimizations
-
-- React.memo for component optimization
-- useMemo for expensive calculations
-- Efficient filtering and search algorithms
-- Lazy loading for charts
-- Optimized re-renders
-
-## 🔒 Data Privacy
-
-All data is stored locally in your browser's LocalStorage. No data is sent to external servers, ensuring complete privacy.
-
-## 📝 License
-
-This project is open source and available for personal and commercial use.
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-## 👨‍💻 Author
-
-[Your Name]
-- Portfolio: [Your Portfolio]
-- LinkedIn: [Your LinkedIn]
-- Email: [Your Email]
-
-## 🙏 Acknowledgments
-
-- ApexCharts for beautiful visualizations
-- Lucide React for icons
-- Tailwind CSS for styling
-- React Hot Toast for notifications
-
----
-
-**Built with ❤️ using React and modern web technologies**
+**Tejas Chaudhari**: [GitHub](https://github.com/Chaudhari-Tejas) · [LinkedIn](https://www.linkedin.com/in/tejas-chaudhari-19735b2b0)
